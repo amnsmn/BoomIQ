@@ -3136,7 +3136,7 @@ const CONFIG={
  fluxFrom:'2027-01-01', // Flux joins the Gauntlet's round 1 from this date
  tactiqFrom:'2027-01-05' // TACTIQ modes join: Check Sum in round 1, Last Standing and Watchtower in round 2
 };
-const APP_VERSION='v12-30d'; /* change with every upload, e.g. v12-14a */
+const APP_VERSION='v12-30e'; /* change with every upload, e.g. v12-14a */
 const PREVIEW='https://claude.ai/artifact/Vxh4kir38ncNFs51TwbaSn';
 const isPreview=()=>!/^https?:$/.test(location.protocol)||/claude|anthropic|usercontent|^localhost$|^127\./.test(location.hostname||'');
 function siteURL(){if(CONFIG.site)return CONFIG.site.replace(/\/?$/,'/');return isPreview()?PREVIEW:location.origin+location.pathname}
@@ -3152,7 +3152,7 @@ function track(ev,p){try{if(window.umami&&window.umami.track)window.umami.track(
 function via(){try{let v=sessionStorage.getItem('mq-via');if(!v){v=document.referrer.startsWith('android-app://')?'play':(matchMedia('(display-mode: standalone)').matches||navigator.standalone)?'installed':'web';sessionStorage.setItem('mq-via',v)}return v}catch(e){return'web'}}
 function initAnalytics(){
  S.met=S.met||{first:today(),last:''};
- if(CONFIG.umami&&!isPreview()){const s=document.createElement('script');s.defer=true;s.src='https://cloud.umami.is/script.js';s.dataset.websiteId=CONFIG.umami;s.onload=()=>{UQ.splice(0).forEach(a=>track(a[0],a[1]))};document.head.appendChild(s)}
+ if(CONFIG.umami&&!isPreview()){const s=document.createElement('script');s.defer=true;s.src='https://cloud.umami.is/script.js';s.dataset.websiteId=CONFIG.umami;s.dataset.excludeHash='true';s.onload=()=>{UQ.splice(0).forEach(a=>track(a[0],a[1]))};document.head.appendChild(s)}
  if(S.met.last!==today()){const d=Math.max(0,dayDiff(S.met.first,today()));track('active',{day:Math.min(d,60),via:via()});S.met.last=today();save()}
 }
 
